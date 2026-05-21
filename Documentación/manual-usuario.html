@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Usuario — Plataforma ICA Bienestar Animal</title>
+  <style>
+    /* ===================== RESET Y BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-50:  #eff6ff; --blue-100: #dbeafe; --blue-200: #bfdbfe;
+      --blue-600: #2563eb; --blue-700: #1d4ed8; --blue-900: #1e3a8a;
+      --green-50: #f0fdf4; --green-100: #dcfce7; --green-600: #16a34a; --green-700: #15803d;
+      --yellow-50:#fffbeb; --yellow-100:#fef3c7; --yellow-600:#ca8a04; --yellow-700:#b45309;
+      --red-50:   #fef2f2; --red-100:  #fee2e2; --red-600:  #dc2626; --red-700: #b91c1c;
+      --slate-50: #f8fafc; --slate-100:#f1f5f9; --slate-200:#e2e8f0; --slate-300:#cbd5e1;
+      --slate-400:#94a3b8; --slate-500:#64748b; --slate-700:#334155; --slate-900:#0f172a;
+      --sidebar-w: 260px;
+      --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--slate-900);
+      background: var(--slate-50);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===================== SIDEBAR ===================== */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: #fff;
+      border-right: 1px solid var(--slate-200);
+      overflow-y: auto;
+      padding: 0 0 32px;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      padding: 20px 16px 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .sidebar-brand .brand-eye {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--blue-600);
+      font-weight: 600;
+    }
+
+    .sidebar-brand h1 {
+      font-size: 0.95rem;
+      color: var(--slate-900);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-top: 4px;
+    }
+
+    .sidebar-brand .version {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      margin-top: 4px;
+    }
+
+    .sidebar-nav { padding: 12px 0; }
+
+    .nav-group-label {
+      padding: 10px 16px 4px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--slate-400);
+      font-weight: 600;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border-left-color: var(--blue-200);
+    }
+
+    .sidebar-nav a .nav-icon { font-size: 1rem; opacity: 0.75; }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* ===================== CONTENIDO PRINCIPAL ===================== */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 900px;
+      padding: 48px 40px 80px;
+    }
+
+    /* ===================== TIPOGRAFÍA ===================== */
+    h2 {
+      font-size: 1.6rem;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--blue-100);
+    }
+
+    h2 .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue-600);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--blue-900);
+      margin: 28px 0 10px;
+    }
+
+    h4 {
+      font-size: 0.97rem;
+      color: var(--slate-700);
+      margin: 18px 0 6px;
+    }
+
+    p { margin-bottom: 12px; color: var(--slate-700); }
+
+    section { margin-bottom: 52px; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-900) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 32px;
+      margin-bottom: 40px;
+    }
+
+    .hero .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+      margin-bottom: 8px;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      color: #fff;
+      border: none;
+      padding: 0;
+      margin-bottom: 10px;
+    }
+
+    .hero p { color: rgba(255,255,255,0.85); margin: 0; }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-chip {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* ===================== CALLOUTS ===================== */
+    .callout {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 16px 0;
+      font-size: 0.93rem;
+    }
+
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+    .callout-body { flex: 1; }
+    .callout-body strong { display: block; margin-bottom: 4px; }
+
+    .callout-note   { background: var(--blue-50);   border: 1px solid var(--blue-200);   color: var(--blue-900); }
+    .callout-tip    { background: var(--green-50);  border: 1px solid #bbf7d0;           color: var(--green-700); }
+    .callout-warn   { background: var(--yellow-50); border: 1px solid var(--yellow-100); color: var(--yellow-700); }
+    .callout-danger { background: var(--red-50);    border: 1px solid var(--red-100);    color: var(--red-700); }
+
+    /* ===================== TABLAS ===================== */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--blue-200);
+    }
+
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+      color: var(--slate-700);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--slate-50); }
+
+    .required-badge {
+      display: inline-block;
+      background: var(--red-100);
+      color: var(--red-700);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .optional-badge {
+      display: inline-block;
+      background: var(--slate-100);
+      color: var(--slate-500);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* ===================== STEPS ===================== */
+    .steps { display: grid; gap: 14px; margin: 16px 0; }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--blue-600);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-body { flex: 1; }
+    .step-body strong { color: var(--slate-900); }
+    .step-body p { margin: 4px 0 0; font-size: 0.9rem; }
+
+    /* ===================== DIAGRAMAS / FLUJO ===================== */
+    .flow-container {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 24px 16px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+
+    /* ===================== NIVEL BADGES ===================== */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .level-card {
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .level-card .level-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+    .level-card .level-name { font-weight: 700; font-size: 1rem; display: block; }
+    .level-card .level-desc { font-size: 0.82rem; margin-top: 4px; display: block; opacity: 0.8; }
+
+    .level-bajo     { background: var(--red-100);    color: var(--red-700); }
+    .level-medio    { background: var(--yellow-100); color: var(--yellow-700); }
+    .level-alto     { background: var(--blue-100);   color: var(--blue-700); }
+    .level-excelente{ background: var(--green-100);  color: var(--green-600); }
+
+    /* ===================== EXPORT COMPARISON ===================== */
+    .export-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .export-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .export-card .export-format {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .export-card.json-card .export-format { color: var(--blue-700); }
+    .export-card.txt-card  .export-format { color: var(--slate-700); }
+    .export-card.html-card .export-format { color: var(--green-600); }
+
+    .export-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+    }
+
+    .export-card ul li {
+      padding: 3px 0;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .export-card ul li::before { content: "✓  "; color: var(--green-600); font-weight: 700; }
+
+    /* ===================== FAQ ===================== */
+    .faq { display: grid; gap: 12px; margin: 16px 0; }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--slate-900);
+      user-select: none;
+    }
+
+    summary::before {
+      content: "▶";
+      font-size: 0.75rem;
+      color: var(--blue-600);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::before { transform: rotate(90deg); }
+
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 0.92rem;
+      color: var(--slate-700);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .faq-body p { margin: 10px 0 0; }
+    .faq-body ul { margin: 8px 0 0; padding-left: 18px; }
+    .faq-body li { margin-bottom: 4px; }
+
+    /* ===================== CODE / INLINE ===================== */
+    code {
+      background: var(--slate-100);
+      color: var(--blue-700);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      font-family: "Cascadia Code", "Fira Mono", Consolas, monospace;
+    }
+
+    /* ===================== MISCELÁNEOS ===================== */
+    ul.content-list { padding-left: 20px; margin: 8px 0 12px; }
+    ul.content-list li { margin-bottom: 6px; color: var(--slate-700); font-size: 0.93rem; }
+
+    .inline-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    hr { border: none; border-top: 1px solid var(--slate-200); margin: 32px 0; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 780px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 24px 16px 60px; }
+    }
+
+    @media print {
+      .sidebar { display: none; }
+      .main { margin-left: 0; max-width: 100%; padding: 20px; }
+      .flow-container, .callout, .step { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SIDEBAR
+============================================================ -->
+<nav class="sidebar" aria-label="Navegación del manual">
+  <div class="sidebar-brand">
+    <div class="brand-eye">ICA — Manual de Usuario</div>
+    <h1>Plataforma de evaluación de bienestar animal</h1>
+    <div class="version">Versión 1.0 · Mayo 2026</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-group-label">Inicio</div>
+    <a href="#intro"><span class="nav-icon">📋</span> Introducción</a>
+    <a href="#flujo"><span class="nav-icon">🔄</span> Flujo general</a>
+
+    <div class="nav-group-label">Fases</div>
+    <a href="#fase1"><span class="nav-icon">📝</span> Fase 1 — Registro de la finca</a>
+    <a href="#fase2"><span class="nav-icon">🐄</span> Fase 2 — Encuesta por criterios</a>
+    <a href="#fase3"><span class="nav-icon">⚙️</span> Fase 3 — Validación e IA</a>
+    <a href="#fase4"><span class="nav-icon">📊</span> Fase 4 — Resultados</a>
+
+    <div class="nav-group-label">Herramientas</div>
+    <a href="#exportar"><span class="nav-icon">📥</span> Exportar informe por finca</a>
+    <a href="#guardados"><span class="nav-icon">💾</span> Evaluaciones guardadas</a>
+
+    <div class="nav-group-label">Referencia</div>
+    <a href="#referencia"><span class="nav-icon">📌</span> Referencia de campos</a>
+    <a href="#faq"><span class="nav-icon">❓</span> Preguntas frecuentes</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     CONTENIDO PRINCIPAL
+============================================================ -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">ICA — Instituto Colombiano Agropecuario</div>
+    <h2>Manual de Usuario</h2>
+    <p>Guía completa para usar la plataforma digital de evaluación de bienestar animal
+      en predios bovinos y bufalinos.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">📋 Evaluación por criterios</span>
+      <span class="hero-chip">📍 Geolocalización</span>
+      <span class="hero-chip">📎 Adjuntos de evidencia</span>
+      <span class="hero-chip">🤖 Retroalimentación IA</span>
+      <span class="hero-chip">📥 Exportación HTML / TXT / JSON</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 1. INTRODUCCIÓN -->
+  <!-- ============================================================ -->
+  <section id="intro">
+    <h2><span class="section-num">1</span> Introducción</h2>
+
+    <p>La <strong>Plataforma ICA de Evaluación de Bienestar Animal</strong> es una herramienta digital
+      que permite registrar, calcular y consolidar la evaluación de criterios de bienestar animal en
+      predios con bovinos o bufalinos, siguiendo la metodología oficial del ICA.</p>
+
+    <h3>¿Para quién es esta plataforma?</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Perfil</th>
+            <th>Uso principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Evaluador técnico / Profesional de campo</td>
+            <td>Realiza la visita al predio, completa la encuesta y genera el informe oficial.</td>
+          </tr>
+          <tr>
+            <td>Médico veterinario</td>
+            <td>Evalúa criterios clínicos y de manejo animal durante la inspección.</td>
+          </tr>
+          <tr>
+            <td>Productor o responsable del predio</td>
+            <td>Proporciona información y responde las preguntas junto al evaluador.</td>
+          </tr>
+          <tr>
+            <td>Administrador o encargado</td>
+            <td>Facilita datos de la finca y acompaña el proceso de evaluación.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Requisitos para operar</h3>
+    <ul class="content-list">
+      <li>Navegador web moderno (Chrome, Edge, Firefox, Safari).</li>
+      <li>El servidor local debe estar en ejecución: abre una terminal en la carpeta del proyecto
+        y ejecuta <code>npm run dev</code>. Esto inicia tanto la interfaz como el backend de IA.</li>
+      <li>Para la retroalimentación con Inteligencia Artificial, se requiere configurar la variable
+        <code>OPENAI_API_KEY</code> en el archivo <code>.env</code> del proyecto.</li>
+    </ul>
+
+    <div class="callout callout-note">
+      <span class="callout-icon">ℹ️</span>
+      <div class="callout-body">
+        <strong>La IA no califica</strong>
+        El sistema calcula el puntaje de forma automática y determinística a partir de las
+        respuestas registradas. La Inteligencia Artificial únicamente redacta una interpretación
+        técnica del resultado; nunca altera ni decide los puntajes.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 2. FLUJO GENERAL -->
+  <!-- ============================================================ -->
+  <section id="flujo">
+    <h2><span class="section-num">2</span> Flujo general de la evaluación</h2>
+
+    <p>La plataforma organiza el proceso en <strong>cuatro fases consecutivas</strong>.
+      Cada fase debe completarse antes de pasar a la siguiente.</p>
+
+    <!-- Diagrama SVG del flujo -->
+    <div class="flow-container" aria-label="Diagrama de flujo de las 4 fases">
+      <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"
+           style="width:100%;max-width:760px;display:block;margin:0 auto;font-family:Inter,sans-serif">
+
+        <!-- Fase 1 -->
+        <rect x="10" y="70" width="160" height="80" rx="14" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="90" y="100" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-size="12">Fase 1</text>
+        <text x="90" y="118" text-anchor="middle" fill="#1e3a8a" font-size="11">Registro de</text>
+        <text x="90" y="133" text-anchor="middle" fill="#1e3a8a" font-size="11">la finca</text>
+        <text x="90" y="164" text-anchor="middle" fill="#2563eb" font-size="9.5">14 campos requeridos</text>
+
+        <!-- Flecha 1→2 -->
+        <path d="M170 110 L195 110" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="182" y="104" text-anchor="middle" fill="#64748b" font-size="9">Iniciar</text>
+        <text x="182" y="114" text-anchor="middle" fill="#64748b" font-size="9">encuesta</text>
+
+        <!-- Fase 2 -->
+        <rect x="200" y="70" width="160" height="80" rx="14" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+        <text x="280" y="100" text-anchor="middle" fill="#15803d" font-weight="700" font-size="12">Fase 2</text>
+        <text x="280" y="118" text-anchor="middle" fill="#14532d" font-size="11">Encuesta por</text>
+        <text x="280" y="133" text-anchor="middle" fill="#14532d" font-size="11">criterios</text>
+        <text x="280" y="164" text-anchor="middle" fill="#16a34a" font-size="9.5">Hasta 21 criterios</text>
+
+        <!-- Flecha 2→3 -->
+        <path d="M360 110 L385 110" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="372" y="104" text-anchor="middle" fill="#64748b" font-size="9">Finalizar</text>
+        <text x="372" y="114" text-anchor="middle" fill="#64748b" font-size="9">evaluación</text>
+
+        <!-- Fase 3 -->
+        <rect x="390" y="70" width="160" height="80" rx="14" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+        <text x="470" y="100" text-anchor="middle" fill="#b45309" font-weight="700" font-size="12">Fase 3</text>
+        <text x="470" y="118" text-anchor="middle" fill="#78350f" font-size="11">Validación</text>
+        <text x="470" y="133" text-anchor="middle" fill="#78350f" font-size="11">e IA</text>
+        <text x="470" y="164" text-anchor="middle" fill="#ca8a04" font-size="9.5">Generación automática</text>
+
+        <!-- Flecha 3→4 -->
+        <path d="M550 110 L575 110" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="562" y="104" text-anchor="middle" fill="#64748b" font-size="9">Auto-</text>
+        <text x="562" y="114" text-anchor="middle" fill="#64748b" font-size="9">mático</text>
+
+        <!-- Fase 4 -->
+        <rect x="580" y="70" width="160" height="80" rx="14" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.5"/>
+        <text x="660" y="100" text-anchor="middle" fill="#6d28d9" font-weight="700" font-size="12">Fase 4</text>
+        <text x="660" y="118" text-anchor="middle" fill="#4c1d95" font-size="11">Resultados</text>
+        <text x="660" y="133" text-anchor="middle" fill="#4c1d95" font-size="11">y exportación</text>
+        <text x="660" y="164" text-anchor="middle" fill="#7c3aed" font-size="9.5">Informe + IA</text>
+
+        <!-- Flecha retorno Fase 4 → Fase 2 (volver a encuesta) -->
+        <path d="M660 150 L660 190 L280 190 L280 152" stroke="#cbd5e1" stroke-width="1.5"
+              stroke-dasharray="5,3" fill="none" marker-end="url(#arrowGray)"/>
+        <text x="470" y="205" text-anchor="middle" fill="#94a3b8" font-size="9">Volver a encuesta (opcional)</text>
+
+        <!-- Definición flecha -->
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+          </marker>
+          <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Puedes guardar en cualquier momento</strong>
+        Durante la encuesta (Fase 2), usa el botón <span class="inline-label">Guardar localmente</span>
+        para preservar el avance en tu navegador. Podrás retomarlo desde el panel de evaluaciones guardadas.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 3. FASE 1 — REGISTRO DE LA FINCA -->
+  <!-- ============================================================ -->
+  <section id="fase1">
+    <h2><span class="section-num">3</span> Fase 1 — Registro de la finca</h2>
+
+    <p>Al abrir la plataforma, se presenta la pantalla de inicio donde debes registrar
+      la información completa del predio antes de poder iniciar la encuesta.
+      El sistema exige <strong>14 campos obligatorios</strong> y una barra de progreso
+      muestra cuántos llevas completados.</p>
+
+    <h3>Pasos para completar el registro</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Identificación de la evaluación</strong>
+          <p>Ingresa el <em>nombre de la evaluación</em> (ej. "Finca El Roble – visita 1"),
+            el <em>nombre de la finca</em>, el <em>nombre del evaluador técnico</em>
+            responsable y la <em>fecha y hora</em> de la evaluación.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Quién responde</strong>
+          <p>Selecciona el <em>tipo de respondiente</em> del menú desplegable e ingresa
+            el <em>nombre completo</em> de la persona que responde la encuesta.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Características productivas</strong>
+          <p>Selecciona el <em>tipo de productor</em> (pequeño o mediano/grande),
+            el <em>sistema productivo</em> (lechería, carne o doble propósito)
+            y la <em>especie</em> (bovino o bufalino). Estos tres campos determinan
+            cuántos y cuáles criterios se evaluarán.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Ubicación del predio</strong>
+          <p>Ingresa <em>departamento</em>, <em>municipio</em> y <em>vereda</em>.
+            Opcionalmente puedes agregar las coordenadas GPS (latitud y longitud)
+            para habilitar el acceso a Google Maps.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Datos productivos</strong>
+          <p>Registra el <em>área de la finca en hectáreas</em> y la
+            <em>cantidad total de animales</em>. Opcionalmente puedes indicar
+            cuántos hay en cada grupo etario: cría, levante y engorde.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <strong>Iniciar la encuesta</strong>
+          <p>Una vez los 14 campos estén completos y existan criterios aplicables para
+            la combinación de productor y sistema productivo elegida, el botón
+            <span class="inline-label">Iniciar encuesta</span> se habilitará.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Ubicación y Google Maps</h3>
+    <p>La sección de ubicación ofrece dos herramientas adicionales:</p>
+    <ul class="content-list">
+      <li><strong>Usar mi ubicación actual:</strong> pulsa este botón para que el
+        navegador capture automáticamente las coordenadas GPS del dispositivo y las
+        coloque en los campos de latitud y longitud. El navegador solicitará permiso
+        de geolocalización; debes aceptarlo.</li>
+      <li><strong>Abrir en Google Maps:</strong> si ingresaste coordenadas, este enlace
+        abre Google Maps centrado en el punto exacto de la finca. Si no hay coordenadas,
+        abre la página de inicio de Google Maps.</li>
+    </ul>
+
+    <div class="callout callout-note">
+      <span class="callout-icon">ℹ️</span>
+      <div class="callout-body">
+        <strong>Latitud y longitud son opcionales</strong>
+        No es obligatorio ingresar coordenadas para iniciar la encuesta, pero al agregarlas
+        el enlace a Google Maps en el resumen final apuntará directamente al predio.
+      </div>
+    </div>
+
+    <h3>Grupos etarios</h3>
+    <p>La sección de grupos etarios permite registrar la distribución de animales por etapa
+      de producción: <strong>cría</strong>, <strong>levante</strong> y <strong>engorde</strong>.
+      Estos datos se incluyen en el informe final y enriquecen las recomendaciones generadas
+      por la IA. Son opcionales para iniciar la encuesta.</p>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body">
+        <strong>El botón "Iniciar encuesta" aparece deshabilitado</strong>
+        Esto ocurre cuando alguno de los 14 campos obligatorios está incompleto, o cuando
+        el área de la finca o la cantidad de animales es cero. Revisa la barra de progreso
+        (X/14) y asegúrate de que todos los campos requeridos estén llenos.
+      </div>
+    </div>
+
+    <h3>Campos obligatorios del registro (14 en total)</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Sección</th>
+            <th>Tipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nombre de la evaluación</td><td>Identificación</td><td>Texto libre</td></tr>
+          <tr><td>Nombre de la finca</td><td>Identificación</td><td>Texto libre</td></tr>
+          <tr><td>Evaluador técnico</td><td>Identificación</td><td>Texto libre</td></tr>
+          <tr><td>Fecha y hora de evaluación</td><td>Identificación</td><td>Fecha y hora</td></tr>
+          <tr><td>Tipo de respondiente</td><td>Quién responde</td><td>Menú desplegable</td></tr>
+          <tr><td>Nombre de quién responde</td><td>Quién responde</td><td>Texto libre</td></tr>
+          <tr><td>Tipo de productor</td><td>Características productivas</td><td>Menú desplegable</td></tr>
+          <tr><td>Sistema productivo</td><td>Características productivas</td><td>Menú desplegable</td></tr>
+          <tr><td>Especie</td><td>Características productivas</td><td>Menú desplegable</td></tr>
+          <tr><td>Departamento</td><td>Ubicación</td><td>Texto libre</td></tr>
+          <tr><td>Municipio</td><td>Ubicación</td><td>Texto libre</td></tr>
+          <tr><td>Vereda</td><td>Ubicación</td><td>Texto libre</td></tr>
+          <tr><td>Área de la finca (hectáreas)</td><td>Datos productivos</td><td>Número &gt; 0</td></tr>
+          <tr><td>Cantidad total de animales</td><td>Datos productivos</td><td>Número entero &gt; 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 4. FASE 2 — ENCUESTA POR CRITERIOS -->
+  <!-- ============================================================ -->
+  <section id="fase2">
+    <h2><span class="section-num">4</span> Fase 2 — Encuesta por criterios</h2>
+
+    <p>Al iniciar la encuesta, la pantalla se organiza en dos columnas:
+      la <strong>barra lateral de criterios</strong> (izquierda) y el
+      <strong>cuestionario del criterio activo</strong> (derecha).</p>
+
+    <h3>Barra lateral de criterios</h3>
+    <p>La barra lateral lista todos los criterios aplicables según la combinación de
+      tipo de productor y sistema productivo seleccionada. Para cada criterio muestra:</p>
+    <ul class="content-list">
+      <li>El nombre del criterio.</li>
+      <li>El estado de avance: número de preguntas respondidas sobre el total, o
+        <strong>"Completado"</strong> si todas están respondidas, o
+        <strong>"N/A"</strong> si fue marcado como no aplicable.</li>
+    </ul>
+    <p>Pulsa cualquier criterio de la lista para navegar directamente a él.</p>
+
+    <h3>Responder las preguntas de un criterio</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Lee la descripción del criterio</strong>
+          <p>En la parte superior del cuestionario se muestra el nombre, descripción
+            y el método de evaluación (documental, visual, entrevista, etc.).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Marca una opción por pregunta</strong>
+          <p>Cada pregunta presenta opciones tipo botón de selección único (radio button).
+            Selecciona la opción que mejor describe la situación observada en el predio.
+            Solo una respuesta es posible por pregunta.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Marca "No aplicable" si corresponde</strong>
+          <p>Algunos criterios pueden no aplicar en ciertos predios (por ejemplo, criterios
+            de gestación que no aplican a predios de cría). Si el criterio muestra la
+            casilla <em>"Marcar este criterio como no aplicable en el predio"</em>, puedes
+            activarla. Al hacerlo, las preguntas se deshabilitan y el criterio no descontará
+            puntaje del total del predio.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Navega al siguiente criterio</strong>
+          <p>Usa los botones <span class="inline-label">Anterior</span> y
+            <span class="inline-label">Siguiente</span> en la parte inferior del cuestionario,
+            o haz clic directamente en otro criterio de la barra lateral.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Adjuntar evidencias (imágenes y documentos)</h3>
+    <p>En cada criterio hay una sección llamada <strong>"Imágenes y documentos del criterio"</strong>
+      donde puedes adjuntar archivos de respaldo:</p>
+    <ul class="content-list">
+      <li><strong>Formatos aceptados:</strong> imágenes (JPG, PNG, GIF, WEBP), PDF, DOC y DOCX.</li>
+      <li><strong>Límite por archivo:</strong> 5 MB como máximo.</li>
+      <li>Pulsa <span class="inline-label">Adjuntar imágenes o documentos</span> para abrir el
+        explorador de archivos. Puedes seleccionar varios archivos a la vez.</li>
+      <li>Las imágenes se muestran en miniatura. Los documentos muestran una etiqueta "DOC".</li>
+      <li>Para descargar o revisar un archivo adjunto, haz clic en su nombre.</li>
+      <li>Para eliminar un adjunto, pulsa el botón <span class="inline-label">Quitar</span> junto a él.</li>
+    </ul>
+
+    <div class="callout callout-note">
+      <span class="callout-icon">ℹ️</span>
+      <div class="callout-body">
+        <strong>Los adjuntos quedan ligados al criterio</strong>
+        Cada archivo que adjuntes se asocia al criterio donde lo cargaste. Al exportar el
+        informe HTML, los conteos de evidencias por criterio quedan incluidos en la tabla consolidada.
+      </div>
+    </div>
+
+    <h3>Finalizar la evaluación</h3>
+    <p>El botón <span class="inline-label">Finalizar evaluación</span> se activa únicamente cuando
+      <strong>todos los criterios aplicables</strong> tienen todas sus preguntas respondidas
+      <em>o</em> están marcados como no aplicables. Puedes finalizar desde dos lugares:</p>
+    <ul class="content-list">
+      <li>El botón <span class="inline-label">Finalizar evaluación</span> en la tarjeta superior
+        de la encuesta.</li>
+      <li>El botón <span class="inline-label">Finalizar evaluación</span> que aparece al final del
+        <em>último criterio</em> en el cuestionario.</li>
+    </ul>
+
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Guarda el borrador antes de finalizar</strong>
+        Usa el botón <span class="inline-label">Guardar localmente</span> en la tarjeta superior
+        para conservar el avance en el navegador. Esto te permite reabrir la evaluación más tarde
+        sin perder las respuestas.
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body">
+        <strong>Si necesitas corregir datos de la finca</strong>
+        Pulsa <span class="inline-label">Volver a configuración</span> en la tarjeta superior.
+        Regresarás a la Fase 1 con todos los datos prellenados y podrás editarlos. Al volver
+        a iniciar la encuesta, las respuestas ya dadas se conservan.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 5. FASE 3 — VALIDACIÓN E IA -->
+  <!-- ============================================================ -->
+  <section id="fase3">
+    <h2><span class="section-num">5</span> Fase 3 — Validación e IA</h2>
+
+    <p>Al pulsar <span class="inline-label">Finalizar evaluación</span>, la plataforma
+      entra automáticamente en la fase de validación. Verás una pantalla de espera
+      con un indicador giratorio y el mensaje <em>"Estamos realizando la validación"</em>.</p>
+
+    <h3>¿Qué ocurre en esta fase?</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Consolidación de resultados</strong>
+          <p>El sistema consolida automáticamente los puntajes de todos los criterios,
+            calcula el resultado global del predio y determina el nivel de bienestar
+            alcanzado.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Llamada al servicio de IA</strong>
+          <p>La plataforma envía los resultados consolidados, junto con la información
+            de la finca (ubicación, grupos etarios, evaluador), al backend local que
+            consulta la API de OpenAI para generar la retroalimentación técnica.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Presentación de resultados</strong>
+          <p>Una vez completada la generación, la plataforma avanza automáticamente
+            a la Fase 4 de Resultados.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body">
+        <strong>Si la IA falla o no está configurada</strong>
+        Si <code>OPENAI_API_KEY</code> no está configurada, o si hay un error de conexión,
+        la plataforma igualmente avanza a los resultados y muestra un mensaje de error en la
+        sección de retroalimentación IA. Los puntajes y el resumen consolidado son completamente
+        independientes de la IA y siempre estarán disponibles. Puedes volver a intentarlo con el
+        botón <span class="inline-label">Regenerar retroalimentación IA</span> en la fase de resultados.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 6. FASE 4 — RESULTADOS -->
+  <!-- ============================================================ -->
+  <section id="fase4">
+    <h2><span class="section-num">6</span> Fase 4 — Resultados</h2>
+
+    <p>La pantalla de resultados presenta tres bloques principales:</p>
+
+    <h3>Bloque 1 — Informe final de la finca (resumen consolidado)</h3>
+    <p>Al inicio de la pantalla de resultados aparece la tarjeta
+      <strong>"Informe final de la finca"</strong>, que muestra:</p>
+    <ul class="content-list">
+      <li>Todos los datos registrados del predio: finca, evaluador, quién responde,
+        fecha de evaluación, departamento, municipio, vereda, coordenadas, área y
+        número de animales por grupo etario.</li>
+      <li>Un enlace <strong>"Abrir ubicación en Google Maps"</strong> si se registraron coordenadas.</li>
+      <li>Una <strong>tabla consolidada</strong> con todos los criterios evaluados, mostrando:
+        número de criterio, nombre, libertad asociada, puntaje obtenido vs. máximo,
+        nivel de bienestar y cantidad de evidencias adjuntas.</li>
+      <li>Una fila final de <strong>totales del predio</strong> con puntaje global, nivel y
+        porcentaje alcanzado.</li>
+    </ul>
+
+    <h3>Niveles de bienestar</h3>
+    <p>Cada criterio y el predio en su conjunto reciben uno de los cuatro niveles de
+      bienestar, definidos por umbrales de puntaje:</p>
+    <div class="level-grid">
+      <div class="level-card level-bajo">
+        <span class="level-icon">🔴</span>
+        <span class="level-name">Bajo</span>
+        <span class="level-desc">Acciones correctivas urgentes. El bienestar puede estar comprometido.</span>
+      </div>
+      <div class="level-card level-medio">
+        <span class="level-icon">🟡</span>
+        <span class="level-name">Medio</span>
+        <span class="level-desc">Cumplimiento intermedio. Requiere mejoras priorizadas.</span>
+      </div>
+      <div class="level-card level-alto">
+        <span class="level-icon">🔵</span>
+        <span class="level-name">Alto</span>
+        <span class="level-desc">Buen desempeño. Ajustes puntuales para reducir variabilidad.</span>
+      </div>
+      <div class="level-card level-excelente">
+        <span class="level-icon">🟢</span>
+        <span class="level-name">Excelente</span>
+        <span class="level-desc">Referencia de buenas prácticas. Mantener y documentar.</span>
+      </div>
+    </div>
+
+    <h3>Bloque 2 — Panel de resultado por criterio</h3>
+    <p>Al navegar por los criterios en la barra lateral (que ahora muestra puntajes),
+      el panel derecho muestra el detalle del criterio seleccionado:</p>
+    <ul class="content-list">
+      <li><strong>Puntaje y nivel</strong> del criterio.</li>
+      <li><strong>Preguntas normativas</strong> y notas de implementación.</li>
+      <li><strong>Acciones priorizadas</strong> para mejorar el criterio.</li>
+      <li><strong>Fortalezas detectadas</strong> en las respuestas.</li>
+      <li><strong>Resumen global del predio</strong> y sus criterios más débiles.</li>
+    </ul>
+
+    <h3>Bloque 3 — Retroalimentación IA</h3>
+    <p>Al final del panel de resultados aparece la retroalimentación generada por
+      OpenAI a partir del consolidado de la evaluación. Incluye:</p>
+    <ul class="content-list">
+      <li><strong>Resumen ejecutivo</strong> contextualizado a la finca, su ubicación
+        y cantidad de animales.</li>
+      <li><strong>Acciones sugeridas</strong> (3 a 5 acciones concretas y ejecutables).</li>
+      <li><strong>Riesgos identificados</strong> si no se interviene.</li>
+      <li><strong>Siguientes verificaciones</strong> para futuras visitas.</li>
+      <li><strong>Detalle por criterio:</strong> interpretación, riesgo clave, acción
+        recomendada y verificación de seguimiento para cada criterio evaluado.</li>
+    </ul>
+
+    <div class="callout callout-note">
+      <span class="callout-icon">ℹ️</span>
+      <div class="callout-body">
+        <strong>Puedes volver a la encuesta sin perder resultados</strong>
+        El botón <span class="inline-label">Volver a la encuesta</span> en la tarjeta de cierre
+        te regresa a la Fase 2 con todas las respuestas intactas. Esto es útil para corregir
+        una respuesta puntual y volver a finalizar.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 7. EXPORTAR INFORME POR FINCA -->
+  <!-- ============================================================ -->
+  <section id="exportar">
+    <h2><span class="section-num">7</span> Exportar el informe por finca</h2>
+
+    <p>En la fase de resultados, el panel <strong>"Guardar y exportar"</strong> ofrece
+      tres formatos de descarga del informe completo de la finca:</p>
+
+    <div class="export-cards">
+      <div class="export-card json-card">
+        <span class="export-format">.JSON</span>
+        <p style="font-size:0.85rem;color:#475569;margin-bottom:8px;">
+          Archivo de datos estructurado. Ideal para integración técnica.
+        </p>
+        <ul>
+          <li>Todos los datos del predio y contexto</li>
+          <li>Respuestas por criterio</li>
+          <li>Puntajes y niveles calculados</li>
+          <li>Evidencias adjuntas (codificadas en base64)</li>
+          <li>Retroalimentación IA completa</li>
+        </ul>
+      </div>
+
+      <div class="export-card txt-card">
+        <span class="export-format">.TXT</span>
+        <p style="font-size:0.85rem;color:#475569;margin-bottom:8px;">
+          Texto plano. Compatible con cualquier editor o procesador.
+        </p>
+        <ul>
+          <li>Encabezado con todos los datos de la finca</li>
+          <li>Ubicación con enlace a Google Maps (si aplica)</li>
+          <li>Tabla de criterios con puntaje y nivel</li>
+          <li>Listado de evidencias adjuntas</li>
+          <li>Sección de retroalimentación IA</li>
+        </ul>
+      </div>
+
+      <div class="export-card html-card">
+        <span class="export-format">.HTML</span>
+        <p style="font-size:0.85rem;color:#475569;margin-bottom:8px;">
+          Informe visual listo para imprimir o compartir como PDF.
+        </p>
+        <ul>
+          <li>Diseño estructurado con estilos embebidos</li>
+          <li>Tabla consolidada de criterios con colores</li>
+          <li>Datos de la finca en tarjetas visuales</li>
+          <li>Enlace a Google Maps clickeable</li>
+          <li>Sección IA formateada para lectura fácil</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Para generar un PDF del informe</strong>
+        Exporta el archivo <code>.html</code>, ábrelo en tu navegador y usa la opción
+        <strong>Imprimir → Guardar como PDF</strong>. El diseño del informe está optimizado
+        para impresión (sin la barra lateral).
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 8. EVALUACIONES GUARDADAS -->
+  <!-- ============================================================ -->
+  <section id="guardados">
+    <h2><span class="section-num">8</span> Gestión de evaluaciones guardadas</h2>
+
+    <p>La plataforma permite guardar evaluaciones en el <strong>almacenamiento local del navegador</strong>,
+      de modo que puedas retomar el trabajo en otro momento sin necesidad de un servidor externo.</p>
+
+    <h3>Guardar localmente</h3>
+    <p>El botón <span class="inline-label">Guardar localmente</span> está disponible tanto en la
+      encuesta como en los resultados. Al pulsarlo, el estado completo de la evaluación se almacena
+      en el navegador, incluyendo respuestas, datos de la finca y evidencias adjuntas.</p>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body">
+        <strong>Limitación de espacio con adjuntos</strong>
+        El almacenamiento local del navegador (localStorage) tiene una capacidad limitada
+        (generalmente 5–10 MB por dominio). Si has adjuntado muchos archivos y el espacio
+        es insuficiente, el sistema intentará guardar la evaluación <em>sin los adjuntos</em>
+        y te avisará con una alerta. En ese caso, usa el botón
+        <span class="inline-label">Exportar informe por finca (HTML)</span> o
+        <span class="inline-label">Exportar JSON</span> para conservar todas las evidencias.
+      </div>
+    </div>
+
+    <h3>Cargar una evaluación guardada</h3>
+    <p>El panel <strong>"Evaluaciones guardadas"</strong> lista todas las evaluaciones almacenadas
+      con su nombre y fecha de creación. Para reabrir una evaluación, pulsa el botón
+      <span class="inline-label">Cargar</span> junto a ella. La plataforma restaurará todas las
+      respuestas y volverá a la fase de encuesta, con el mismo criterio seleccionado que tenías
+      al guardar.</p>
+
+    <h3>Eliminar una evaluación guardada</h3>
+    <p>Para borrar definitivamente una evaluación del almacenamiento local, pulsa el botón
+      <span class="inline-label">Eliminar</span> junto a la evaluación en la lista.
+      Esta acción no se puede deshacer. Asegúrate de exportar el informe antes de eliminar.</p>
+  </section>
+
+  <hr />
+
+  <!-- ============================================================ -->
+  <!-- 9. REFERENCIA DE CAMPOS -->
+  <!-- ============================================================ -->
+  <section id="referencia">
+    <h2><span class="section-num">9</span> Referencia rápida de campos</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Tipo</th>
+            <th>Requerido</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nombre de la evaluación</td>
+            <td>Texto</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Identifica la visita. Ej: "Finca El Roble – visita 1"</td>
+          </tr>
+          <tr>
+            <td>Nombre de la finca</td>
+            <td>Texto</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Nombre oficial o conocido del predio</td>
+          </tr>
+          <tr>
+            <td>Evaluador técnico</td>
+            <td>Texto</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Nombre completo del profesional que realiza la evaluación</td>
+          </tr>
+          <tr>
+            <td>Fecha y hora de evaluación</td>
+            <td>Fecha y hora</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Fecha y hora exacta de la visita al predio</td>
+          </tr>
+          <tr>
+            <td>Tipo de respondiente</td>
+            <td>Selección</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Perfil de quien responde: productor, administrador, médico veterinario, técnico u otro</td>
+          </tr>
+          <tr>
+            <td>Nombre de quién responde</td>
+            <td>Texto</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Nombre de la persona que contesta la encuesta</td>
+          </tr>
+          <tr>
+            <td>Tipo de productor</td>
+            <td>Selección</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Pequeño productor o mediano/grande. Determina los criterios y puntajes máximos aplicables</td>
+          </tr>
+          <tr>
+            <td>Sistema productivo</td>
+            <td>Selección</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Lechería, Carne o Doble propósito. Filtra los criterios aplicables</td>
+          </tr>
+          <tr>
+            <td>Especie</td>
+            <td>Selección</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Bovino o Bufalino</td>
+          </tr>
+          <tr>
+            <td>Departamento</td>
+            <td>Texto</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Departamento donde se ubica el predio</td>
+          </tr>
+          <tr>
+            <td>Municipio</td>
+            <td>Texto</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Municipio donde se ubica el predio</td>
+          </tr>
+          <tr>
+            <td>Vereda</td>
+            <td>Texto</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Vereda o corregimiento del predio</td>
+          </tr>
+          <tr>
+            <td>Área de la finca (ha)</td>
+            <td>Número decimal</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Extensión total del predio en hectáreas. Debe ser mayor a cero</td>
+          </tr>
+          <tr>
+            <td>Cantidad total de animales</td>
+            <td>Número entero</td>
+            <td><span class="required-badge">Sí</span></td>
+            <td>Total de animales en el predio. Debe ser mayor a cero</td>
+          </tr>
+          <tr>
+            <td>Latitud</td>
+            <td>Decimal</td>
+            <td><span class="optional-badge">Opcional</span></td>
+            <td>Coordenada GPS. Ej: 6.155123. Habilita el enlace a Google Maps</td>
+          </tr>
+          <tr>
+            <td>Longitud</td>
+            <td>Decimal</td>
+            <td><span class="optional-badge">Opcional</span></td>
+            <td>Coordenada GPS. Ej: -75.388010. Habilita el enlace a Google Maps</td>
+          </tr>
+          <tr>
+            <td>Cría</td>
+            <td>Número entero</td>
+            <td><span class="optional-badge">Opcional</span></td>
+            <td>Número de animales en etapa de cría</td>
+          </tr>
+          <tr>
+            <td>Levante</td>
+            <td>Número entero</td>
+            <td><span class="optional-badge">Opcional</span></td>
+            <td>Número de animales en etapa de levante</td>
+          </tr>
+          <tr>
+            <td>Engorde</td>
+            <td>Número entero</td>
+            <td><span class="optional-badge">Opcional</span></td>
+            <td>Número de animales en etapa de engorde</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 10. FAQ -->
+  <!-- ============================================================ -->
+  <section id="faq">
+    <h2><span class="section-num">10</span> Preguntas frecuentes</h2>
+
+    <div class="faq">
+
+      <details>
+        <summary>El botón "Iniciar encuesta" sigue deshabilitado aunque llené los campos</summary>
+        <div class="faq-body">
+          <p>Verifica lo siguiente:</p>
+          <ul>
+            <li>El campo <strong>Área de la finca</strong> debe ser un número <em>mayor a cero</em> (no puede quedar en 0 ni vacío).</li>
+            <li>El campo <strong>Cantidad total de animales</strong> debe ser un número entero <em>mayor a cero</em>.</li>
+            <li>Los campos <strong>Tipo de productor</strong>, <strong>Sistema productivo</strong> y <strong>Especie</strong> deben tener una opción seleccionada del menú.</li>
+            <li>La combinación de tipo de productor y sistema productivo debe tener al menos un criterio aplicable definido en la metodología.</li>
+          </ul>
+          <p>La barra de progreso en la parte superior del formulario indica cuántos de los 14 campos están completos.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>La retroalimentación IA no se generó o muestra un error</summary>
+        <div class="faq-body">
+          <p>Los posibles motivos son:</p>
+          <ul>
+            <li>El servidor local no está corriendo. Abre una terminal y ejecuta <code>npm run dev</code> en la carpeta del proyecto.</li>
+            <li>La variable <code>OPENAI_API_KEY</code> no está configurada en el archivo <code>.env</code>.</li>
+            <li>Hubo un error de conexión o la clave de API es inválida o está agotada.</li>
+          </ul>
+          <p>En cualquier caso, los puntajes y el resumen consolidado de la evaluación están siempre disponibles y no dependen de la IA. Puedes volver a intentar con el botón <span class="inline-label">Regenerar retroalimentación IA</span>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Se perdieron las evidencias adjuntas al guardar localmente</summary>
+        <div class="faq-body">
+          <p>El almacenamiento local del navegador (localStorage) tiene un límite de espacio. Si los archivos adjuntos son muy pesados o hay muchos, el sistema no puede guardarlos y lo notifica con un mensaje.</p>
+          <p>Para no perder las evidencias, usa los botones de exportación <strong>antes</strong> de cerrar el navegador:</p>
+          <ul>
+            <li><span class="inline-label">Exportar informe por finca (HTML)</span> — incluye los conteos de evidencias y la retroalimentación IA.</li>
+            <li><span class="inline-label">Exportar JSON</span> — incluye las evidencias codificadas en base64 (el archivo puede ser grande).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Cómo volver a editar la información de la finca?</summary>
+        <div class="faq-body">
+          <p>Durante la encuesta (Fase 2), pulsa el botón <span class="inline-label">Volver a configuración</span> en la tarjeta superior izquierda. El formulario de registro se abrirá con todos los datos prellenados para que puedas corregir lo que necesites. Al volver a pulsar <span class="inline-label">Iniciar encuesta</span>, las respuestas ya dadas a los criterios se conservan.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Qué significa marcar un criterio como "N/A" (no aplicable)?</summary>
+        <div class="faq-body">
+          <p>Algunos criterios de la metodología ICA no aplican en todos los predios (por ejemplo, criterios relacionados con el proceso de gestación en un predio de ceba). Cuando marcas un criterio como <strong>No aplicable</strong>:</p>
+          <ul>
+            <li>Las preguntas del criterio se deshabilitan y no pueden responderse.</li>
+            <li>El criterio <em>no descuenta puntaje</em> del total del predio; se contabiliza como "Excelente".</li>
+            <li>En la barra lateral aparece etiquetado con <strong>N/A</strong>.</li>
+            <li>En el informe exportado queda registrado como "no aplica".</li>
+          </ul>
+          <p>Solo los criterios que muestran la casilla de "no aplicable" pueden ser marcados así; esta opción la determina la metodología oficial del ICA.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Los datos de la evaluación se envían a algún servidor externo?</summary>
+        <div class="faq-body">
+          <p>Las respuestas de la evaluación, los datos de la finca y los archivos adjuntos se almacenan únicamente <strong>en tu navegador</strong> (localStorage). La única información que se envía al exterior es el resumen de resultados que se manda a la API de OpenAI para generar la retroalimentación de texto, y esto ocurre solo cuando pulsas "Finalizar evaluación" o "Regenerar retroalimentación IA". Los archivos adjuntos (imágenes y documentos) <em>nunca</em> se envían a OpenAI.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Cómo compartir el informe con otra persona?</summary>
+        <div class="faq-body">
+          <p>Exporta el informe en el formato más adecuado:</p>
+          <ul>
+            <li><strong>HTML:</strong> abrirlo en cualquier navegador o convertirlo a PDF con la función de impresión. Ideal para presentaciones y entrega al productor.</li>
+            <li><strong>TXT:</strong> texto plano fácil de abrir en cualquier dispositivo o pegar en un correo.</li>
+            <li><strong>JSON:</strong> para transferir la evaluación a otro computador y recargarla en la plataforma, o para análisis técnico de los datos.</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <hr />
+  <p style="font-size:0.83rem;color:#94a3b8;text-align:center;">
+    Manual de Usuario — Plataforma ICA Bienestar Animal · Mayo 2026 ·
+    Metodología basada en el documento oficial ICA de Evaluación de Bienestar Animal
+    en Bovinos y Bufalinos
+  </p>
+
+</main>
+</body>
+</html>
